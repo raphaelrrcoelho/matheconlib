@@ -46,7 +46,7 @@ example :
     intro i hi
     have hi0 : i = 0 := by
       by_contra h
-      simpa [FinDist.pure_pmf, h, Ne.symm h] using hi
+      simp [FinDist.pure_pmf, h, Ne.symm h] at hi
     subst i
     exact StochasticLE.refl _
   · rw [FinDist.stochasticLE_toMeasure_pure_iff]
