@@ -135,7 +135,8 @@ lemma expect_mono_of_pos (d : FinDist α) (f g : α → V) (h : ∀ a, 0 < d.pmf
     d.expect f ≤ d.expect g := by
   refine Finset.sum_le_sum fun a _ ↦ ?_
   rcases eq_or_lt_of_le (d.nonneg a) with hz | hp
-  · simp [← hz]
+  · have hz' : d a = 0 := hz.symm
+    simp [hz']
   · exact smul_le_smul_of_nonneg_left (h a hp) (d.nonneg a)
 
 /-- Expectation is monotone in the integrand. -/
