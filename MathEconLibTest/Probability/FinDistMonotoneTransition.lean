@@ -101,4 +101,22 @@ example : StochasticLE (FinDist.pure (0 : Fin 2)).toMeasure (FinDist.pure 1).toM
   intro h
   exact (by decide : ¬ (1 : Fin 2) ≤ 0) (FinDist.stochasticLE_toMeasure_pure_iff.1 h)
 
+/-- A disagreement at a state with zero probability leaves the two mixtures ordered. -/
+example :
+    StochasticLE
+      (FinDist.finMixture (FinDist.pure (0 : Fin 2)) FinDist.pure).toMeasure
+      (FinDist.finMixture (FinDist.pure (0 : Fin 2))
+        (fun _ ↦ FinDist.pure (0 : Fin 2))).toMeasure ∧
+    ¬ StochasticLE (FinDist.pure (1 : Fin 2)).toMeasure (FinDist.pure 0).toMeasure := by
+  constructor
+  · apply FinDist.stochasticLE_toMeasure_finMixture_of_pos
+    intro i hi
+    have hi0 : i = 0 := by
+      by_contra h
+      simpa [FinDist.pure_pmf, h, Ne.symm h] using hi
+    subst i
+    exact StochasticLE.refl _
+  · rw [FinDist.stochasticLE_toMeasure_pure_iff]
+    decide
+
 end MathEconLibTest.FinDistMonotoneTransition

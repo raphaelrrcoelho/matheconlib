@@ -130,10 +130,18 @@ lemma expect_nonneg (d : FinDist α) (f : α → V) (h : ∀ a, 0 ≤ f a) :
     0 ≤ d.expect f :=
   Finset.sum_nonneg fun a _ ↦ smul_nonneg (d.nonneg a) (h a)
 
+/-- Expectation preserves a pointwise comparison on outcomes of positive probability. -/
+lemma expect_mono_of_pos (d : FinDist α) (f g : α → V) (h : ∀ a, 0 < d.pmf a → f a ≤ g a) :
+    d.expect f ≤ d.expect g := by
+  refine Finset.sum_le_sum fun a _ ↦ ?_
+  rcases eq_or_lt_of_le (d.nonneg a) with hz | hp
+  · simp [← hz]
+  · exact smul_le_smul_of_nonneg_left (h a hp) (d.nonneg a)
+
 /-- Expectation is monotone in the integrand. -/
 lemma expect_mono (d : FinDist α) (f g : α → V) (h : ∀ a, f a ≤ g a) :
     d.expect f ≤ d.expect g :=
-  Finset.sum_le_sum fun a _ ↦ smul_le_smul_of_nonneg_left (h a) (d.nonneg a)
+  d.expect_mono_of_pos f g fun a _ ↦ h a
 
 /-- A distribution supported on maximizers of `f` has at least as large an expectation as every
 other distribution. -/
