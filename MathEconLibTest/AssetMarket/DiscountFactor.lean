@@ -5,15 +5,12 @@ Authors: Raphael Coelho
 -/
 module
 
-import MathEconLib.AssetMarket.DiscountFactor
-import MathEconLib.AssetMarket.DiscountFactorMeasure
-import MathEconLibExamples.AssetMarket.DiscountFactor
+import MathEconLib
 
 /-!
 # Checks for support, pricing and pointwise uniqueness
 
-Pin the full-support equivalences, the single-claim result, the almost-sure statement
-and two failures of the first equivalence without full support.
+Check the pricing, support and uniqueness statements through the library umbrella.
 -/
 
 open MathEconLib AssetMarket Probability
@@ -54,15 +51,12 @@ example [MeasurableSpace Ω] [MeasurableSingletonClass Ω] (h : M.IsComplete)
     m =ᵐ[p.toMeasure] n :=
   h.ae_eq_of_isSDF hm hn
 
-open MathEconLib.Examples.NullState
+example [MeasurableSpace Ω] [MeasurableSingletonClass Ω] {V : Type*} (f g : Ω → V) :
+    f =ᵐ[p.toMeasure] g ↔ Set.EqOn f g p.support :=
+  p.ae_eq_iff_eqOn_support
 
-example : ¬(quoted 0).NoArbitrage ∧
-    ∃ m n, (∀ ω, 0 < m ω) ∧ (∀ ω, 0 < n ω) ∧
-      (quoted 0).IsSDF prior m ∧ (quoted 0).IsSDF prior n ∧
-      m ≠ n ∧ m =ᵐ[prior.toMeasure] n :=
-  ⟨fun h ↦ h ⟨_, arbitrage⟩, two_positive_factors⟩
-
-example : (quoted 1).NoArbitrage ∧ ¬∃ m, (quoted 1).IsSDF prior m :=
-  noArbitrage_no_sdf
+example [MeasurableSpace Ω] [MeasurableSingletonClass Ω] (m n : Ω → ℝ) :
+    p.pmf * m = p.pmf * n ↔ m =ᵐ[p.toMeasure] n :=
+  p.pmf_mul_eq_iff_ae_eq m n
 
 end MathEconLibTest.AssetMarket.DiscountFactor

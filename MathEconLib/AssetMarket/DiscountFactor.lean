@@ -39,22 +39,6 @@ theorem expect_mul_eq_dotProduct (m y : Ω → ℝ) :
     p.expect (fun ω ↦ m ω * y ω) = (p.pmf * m) ⬝ᵥ y := by
   simp only [expect_eq_sum, smul_eq_mul, dotProduct, Pi.mul_apply, mul_assoc]
 
-/-- Multiplication by the probability mass function identifies two functions precisely
-when they agree on the support. -/
-theorem pmf_mul_eq_iff_eqOn_support (m n : Ω → ℝ) :
-    p.pmf * m = p.pmf * n ↔ Set.EqOn m n p.support := by
-  constructor
-  · intro h ω hω
-    have hp : 0 < p.pmf ω := (Finset.mem_filter.mp hω).2
-    exact mul_left_cancel₀ hp.ne' (congrFun h ω)
-  · intro he
-    ext ω
-    rw [Pi.mul_apply, Pi.mul_apply]
-    by_cases h : p.pmf ω = 0
-    · rw [h, zero_mul, zero_mul]
-    · rw [he (show ω ∈ (p.support : Set Ω) from
-        Finset.mem_filter.mpr ⟨Finset.mem_univ _, (p.nonneg ω).lt_of_ne (Ne.symm h)⟩)]
-
 /-- Recover the density by division on the support. The value `v` can be chosen freely
 away from the support. -/
 theorem pmf_mul_div_of_null {q : Ω → ℝ} (hq : ∀ ω, p.pmf ω = 0 → q ω = 0) (v : Ω → ℝ) :
