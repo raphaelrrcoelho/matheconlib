@@ -7,6 +7,7 @@ module
 
 public import MathEconLib.ForMathlib.Analysis.Convex.PositiveExtension
 public import MathEconLib.ForMathlib.Analysis.Convex.PositiveValuation
+public import MathEconLib.AssetMarket.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
 
 /-!
@@ -26,19 +27,32 @@ law or a choice of representative investor.
 
 namespace MathEconLib.Examples.Bond
 
+/-- A single bond pays one unit in both states. -/
+noncomputable def market (B : ℝ) : AssetMarket.Market Unit Bool where
+  price _ := B
+  payoff := Matrix.of fun _ _ ↦ 1
+
 /-- Buying `a` units of the bond costs `a * B`. -/
-noncomputable def cost (B : ℝ) : ℝ →ₗ[ℝ] ℝ := LinearMap.toSpanSingleton ℝ ℝ B
+noncomputable def cost (B : ℝ) : ℝ →ₗ[ℝ] ℝ :=
+  (market B).cost.comp (LinearEquiv.funUnique Unit ℝ ℝ).symm.toLinearMap
 
 /-- Each bond pays one in both states. -/
 noncomputable def delivery : ℝ →ₗ[ℝ] (Bool → ℝ) :=
-  LinearMap.toSpanSingleton ℝ (Bool → ℝ) 1
+  (market 1).delivery.comp (LinearEquiv.funUnique Unit ℝ ℝ).symm.toLinearMap
+
+/-- Delivery is independent of the bond quote. -/
+theorem delivery_eq_market (B : ℝ) :
+    delivery = (market B).delivery.comp (LinearEquiv.funUnique Unit ℝ ℝ).symm.toLinearMap :=
+  rfl
 
 /-- The proposed claim pays one in the second state alone. -/
 noncomputable def claim (s : Bool) : ℝ := if s then 1 else 0
 
-theorem cost_apply (B a : ℝ) : cost B a = a * B := rfl
+theorem cost_apply (B a : ℝ) : cost B a = a * B := by
+  simp [cost, AssetMarket.Market.cost_apply, market, dotProduct, mul_comm]
 
-theorem delivery_apply (a : ℝ) (s : Bool) : delivery a s = a := mul_one a
+theorem delivery_apply (a : ℝ) (s : Bool) : delivery a s = a := by
+  simp [delivery, AssetMarket.Market.delivery_apply, market, Matrix.mulVec, dotProduct]
 
 /-- Strict positivity of the bond price is both necessary and sufficient for positive
 state prices. A nonpositive price makes one unit of the bond an arbitrage. -/
@@ -54,6 +68,7 @@ theorem exists_pos_valuation_iff (B : ℝ) :
     simp [delivery_apply] at hzero
   · intro hB a hc hd
     have ha : 0 ≤ a := by simpa [delivery_apply] using hd true
+    rw [cost_apply] at hc
     have ha' : a ≤ 0 := le_of_not_gt fun h ↦ hc.not_gt (mul_pos h hB)
     rw [le_antisymm ha' ha, map_zero, map_zero]
     exact ⟨rfl, rfl⟩
@@ -101,6 +116,7 @@ theorem isLeast_cover_cost {B : ℝ} (hB : 0 < B) :
     IsLeast {r | ∃ a, claim ≤ delivery a ∧ cost B a = r} B := by
   refine ⟨⟨1, (claim_le_delivery 1).mpr le_rfl, by simp [cost_apply]⟩, ?_⟩
   rintro _ ⟨a, ha, rfl⟩
+  rw [cost_apply]
   exact le_mul_of_one_le_left hB.le ((claim_le_delivery a).mp ha)
 
 /-- The least upper bound of strictly positive valuations is the cost of that hedge. -/
