@@ -3,6 +3,7 @@ import MathEconLibTest.AllPurchase.WelfareAxioms
 import MathEconLibTest.AssetMarket.Basic
 import MathEconLibTest.AssetMarket.Pricing
 import MathEconLibTest.AssetMarket.PureExchange
+import MathEconLibTest.AssetMarket.PureExchangeExamples
 import MathEconLibTest.Auction.AllPurchaseAccounting
 import MathEconLibTest.Auction.AtomlessTypes
 import MathEconLibTest.Auction.CorrelatedValues

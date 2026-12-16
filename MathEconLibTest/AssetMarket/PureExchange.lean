@@ -5,14 +5,12 @@ Authors: Raphael Coelho
 -/
 module
 
-import MathEconLib.AssetMarket.PureExchange
-import MathEconLibExamples.AssetMarket.PureExchange
+import MathEconLib
 
 /-!
-# Checks for dated trading and pure exchange
+# Public API checks for dated trading and pure exchange
 
-Test clearing without unique portfolios, exact and slack implementation, and the
-equivalence to the library's Walrasian equilibrium predicate.
+Check portfolio implementation, clearing and the Walrasian equilibrium equivalence.
 -/
 
 open MathEconLib AssetMarket Preferences RevealedPreference GeneralEquilibrium.PureExchange
@@ -49,19 +47,5 @@ example (hc : N.IsComplete) (hq : N.IsStatePrice q) (hp : 0 ≤ q)
       ∀ i (y : Orthant (L + 1)) η, y.val 0 - e i 0 + N.cost η ≤ 0 →
         N.delivery η = (fun s ↦ y.val s.succ - e i s.succ) → (P i).le y (x i) :=
   N.isWalrasianEquilibrium_iff_portfolios hc hq hp he P x
-
-open MathEconLib.Examples.DatedExchange
-
-example : slack ∈ budgetSet 1 (Fin.cons 1 (1 : Bundle 1)) ∧
-    ¬∃ θ, slack.val 0 - 1 + market.cost θ = 0 ∧
-      market.delivery θ = (fun s ↦ slack.val s.succ - 1) :=
-  slack_budget
-
-example :
-    ∃ f : ℝ → Fin 2 → Fin 2 → ℝ, Function.Injective f ∧
-      ∀ r, ∑ i, f r i = 0 ∧ ∀ i,
-        (allocation i).val 0 - 1 + market.cost (f r i) = 0 ∧
-        market.delivery (f r i) = (fun s ↦ (allocation i).val s.succ - 1) :=
-  many_implementations
 
 end MathEconLibTest.AssetMarket.PureExchange
