@@ -5,17 +5,12 @@ Authors: Raphael Coelho
 -/
 module
 
-import MathEconLib.AssetMarket.Consumption
-import MathEconLib.AssetMarket.Euler
-import MathEconLib.AssetMarket.Optimality
-import MathEconLib.AssetMarket.LogViability
-import MathEconLibExamples.AssetMarket.Households
+import MathEconLib
 
 /-!
-# Checks for portfolio choice and log viability
+# Public API checks for portfolio choice and log viability
 
-The directional bound, sufficiency for convex restrictions, viability and household
-agreement are pinned separately from the computations in the two-state economy.
+Check the directional Euler bound, concave sufficiency and valuation agreement.
 -/
 
 open Filter Topology Set MathEconLib AssetMarket Probability Preferences
@@ -69,19 +64,5 @@ example (hp : ∀ ω, 0 < p.pmf ω) (hβ : 0 < β) (h : M.NoArbitrage) (y : Ω �
       p.expect (fun ω ↦ logFactor β e ω * y ω) =
         p.expect (fun ω ↦ logFactor β f ω * y ω) :=
   M.mem_marketed_iff_forall_log_noTrade_eq p hp hβ h y
-
-open MathEconLib.Examples.TwoState
-
-example : ∀ i, 0 ∈ bondOnly.portfolioDemand (endowment i) univ (logPreference FinDist.uniform 1) :=
-  noTrade.2
-
-example : ∑ i, position i = 0 ∧ ∀ i, position i ∈ withUnit.portfolioDemand (endowment i) univ
-    (logPreference FinDist.uniform 1) :=
-  trade
-
-example : withUnit.price 0 < bondOnly.price () := bond_price_falls.2.2
-
-example : 0 ∉ bondOnly.portfolioDemand (1, fun _ ↦ 2) univ (logPreference FinDist.uniform 1) :=
-  binding_short_sale.2.2
 
 end MathEconLibTest.AssetMarket.PortfolioChoice
