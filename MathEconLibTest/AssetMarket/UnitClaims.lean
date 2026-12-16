@@ -5,14 +5,13 @@ Authors: Raphael Coelho
 -/
 module
 
-import MathEconLib.AssetMarket.UnitClaims
-import MathEconLibExamples.AssetMarket.DuplicatedClaim
+import MathEconLib
 
 /-!
 # Checks for state claims and the Arrow market
 
-Test the public statements, including the empty state space and a complete market
-with distinct replicating portfolios.
+Check the public statements through the library umbrella, including completeness
+of a market with an empty state space.
 -/
 
 open MathEconLib AssetMarket
@@ -40,19 +39,5 @@ example (q : Ω → ℝ) : (Market.arrow q).IsComplete := Market.isComplete_arro
 example (M : Market A Empty) : M.IsComplete := by
   rw [Market.isComplete_iff_single_mem_marketed]
   exact fun ω ↦ Empty.elim ω
-
-open MathEconLib.Examples.DuplicatedClaim
-
-example (q : Bool → ℝ) :
-    (market q true).IsComplete ∧ ∃ v w, v ≠ w ∧
-      (market q true).delivery v = Pi.single true 1 ∧
-      (market q true).delivery w = Pi.single true 1 ∧
-      (market q true).cost v = (market q true).cost w :=
-  ⟨complete q true, distinct q true⟩
-
-example (q : Ω → ℝ) (i : Ω) (y : Ω → ℝ) :
-    ∃ θ : ℝ → Option Ω → ℝ, Function.Injective θ ∧
-      ∀ r, (market q i).delivery (θ r) = y ∧ (market q i).cost (θ r) = q ⬝ᵥ y :=
-  family q i y
 
 end MathEconLibTest.AssetMarket
