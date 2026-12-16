@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Daniel Lyng, Sven Benson. All rights reserved.
+Copyright (c) 2026 Daniel Lyng, Sven Benson, Raphael Coelho. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Daniel Lyng, Sven Benson
+Authors: Daniel Lyng, Sven Benson, Raphael Coelho
 -/
 module
 
@@ -31,6 +31,7 @@ function. Finite expectations agree with Bochner integrals on discrete measurabl
 * `FinDist.toPMF_pure`, `FinDist.toPMF_finMixture`: Agreement with `PMF.pure` and `PMF.bind`.
 * `FinDist.toMeasure_apply`, `FinDist.toMeasure_real_apply`: On a measurable event, the induced
   measure is the event probability `probEvent`.
+* `FinDist.ae_eq_iff_eqOn_support`: Almost-sure equality is agreement on positive-mass states.
 * `FinDist.toMeasure_conditionalOn`: On a measurable event of positive probability, conditioning
   the distribution and then taking its measure gives Mathlib's conditional measure.
 * `FinDist.toMeasure_eq_equivStdSimplex_symm`: The finite distribution and its simplex probability
@@ -126,6 +127,24 @@ def toMeasure (d : FinDist α) : Measure α := d.toPMF.toMeasure
 /-- The measure induced by a finite distribution is a probability measure. -/
 instance (d : FinDist α) : IsProbabilityMeasure d.toMeasure :=
   PMF.toMeasure.isProbabilityMeasure d.toPMF
+
+/-- For a finite law, almost-sure equality is agreement on every positive-mass state. -/
+theorem ae_eq_iff_eqOn_support [MeasurableSingletonClass α] (p : FinDist α)
+    {V : Type*} {f g : α → V} :
+    f =ᵐ[p.toMeasure] g ↔ Set.EqOn f g p.support := by
+  have hs (ω) : p.toMeasure {ω} ≠ 0 ↔ ω ∈ p.support := by
+    rw [toMeasure, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
+    change ENNReal.ofReal (p.pmf ω) ≠ 0 ↔ ω ∈ p.support
+    rw [← pos_iff_ne_zero, ENNReal.ofReal_pos, support, Finset.mem_filter,
+      and_iff_right (Finset.mem_univ _)]
+  change (∀ᵐ ω ∂p.toMeasure, f ω = g ω) ↔ _
+  rw [ae_iff_of_countable]
+  exact ⟨fun h _ hω ↦ h _ ((hs _).mpr hω), fun h ω hω ↦ h ((hs ω).mp hω)⟩
+
+/-- Mass-weighted functions agree precisely when the functions agree almost surely. -/
+theorem pmf_mul_eq_iff_ae_eq [MeasurableSingletonClass α] (p : FinDist α) (m n : α → ℝ) :
+    p.pmf * m = p.pmf * n ↔ m =ᵐ[p.toMeasure] n :=
+  (p.pmf_mul_eq_iff_eqOn_support m n).trans p.ae_eq_iff_eqOn_support.symm
 
 /-- On a measurable event, the measure induced by a finite distribution is its event probability. -/
 theorem toMeasure_apply (d : FinDist α) {e : Set α} [DecidablePred (· ∈ e)]

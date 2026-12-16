@@ -21,27 +21,6 @@ namespace MathEconLib
 
 variable {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]
 
-namespace Probability.FinDist
-
-/-- For a finite law, almost-sure equality is agreement on every positive-mass state. -/
-public theorem ae_eq_iff_eqOn_support (p : FinDist Ω) {V : Type*} {f g : Ω → V} :
-    f =ᵐ[p.toMeasure] g ↔ Set.EqOn f g p.support := by
-  have hs (ω) : p.toMeasure {ω} ≠ 0 ↔ ω ∈ p.support := by
-    rw [toMeasure, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
-    change ENNReal.ofReal (p.pmf ω) ≠ 0 ↔ ω ∈ p.support
-    rw [← pos_iff_ne_zero, ENNReal.ofReal_pos, support, Finset.mem_filter,
-      and_iff_right (Finset.mem_univ _)]
-  change (∀ᵐ ω ∂p.toMeasure, f ω = g ω) ↔ _
-  rw [ae_iff_of_countable]
-  exact ⟨fun h _ hω ↦ h _ ((hs _).mpr hω), fun h ω hω ↦ h ((hs ω).mp hω)⟩
-
-/-- Two factors induce the same weights precisely when they agree almost surely. -/
-public theorem pmf_mul_eq_iff_ae_eq (p : FinDist Ω) (m n : Ω → ℝ) :
-    p.pmf * m = p.pmf * n ↔ m =ᵐ[p.toMeasure] n :=
-  (p.pmf_mul_eq_iff_eqOn_support m n).trans p.ae_eq_iff_eqOn_support.symm
-
-end Probability.FinDist
-
 namespace AssetMarket.Market
 
 open Probability

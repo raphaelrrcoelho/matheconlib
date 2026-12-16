@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Daniel Lyng, Sven Benson. All rights reserved.
+Copyright (c) 2026 Daniel Lyng, Sven Benson, Raphael Coelho. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Daniel Lyng, Sven Benson
+Authors: Daniel Lyng, Sven Benson, Raphael Coelho
 -/
 module
 
@@ -83,6 +83,21 @@ lemma sum_support_pmf (d : FinDist α) : ∑ a ∈ d.support, d.pmf a = 1 := by
   rw [← d.sum_one]
   exact Finset.sum_filter_of_ne fun a _ h ↦ lt_of_le_of_ne (d.nonneg a) (Ne.symm h)
 
+/-- Multiplication by the probability mass function identifies two functions precisely
+when they agree on the support. -/
+theorem pmf_mul_eq_iff_eqOn_support (p : FinDist α) (m n : α → ℝ) :
+    p.pmf * m = p.pmf * n ↔ Set.EqOn m n p.support := by
+  constructor
+  · intro h ω hω
+    have hp : 0 < p.pmf ω := (Finset.mem_filter.mp hω).2
+    exact mul_left_cancel₀ hp.ne' (congrFun h ω)
+  · intro he
+    ext ω
+    rw [Pi.mul_apply, Pi.mul_apply]
+    by_cases h : p.pmf ω = 0
+    · rw [h, zero_mul, zero_mul]
+    · rw [he (show ω ∈ (p.support : Set α) from
+        Finset.mem_filter.mpr ⟨Finset.mem_univ _, (p.nonneg ω).lt_of_ne (Ne.symm h)⟩)]
 /-- The two probability masses of a distribution on `Fin 2` sum to one. -/
 lemma sum_pmf_two (d : FinDist (Fin 2)) : d.pmf 0 + d.pmf 1 = 1 := by
   have h := d.sum_one

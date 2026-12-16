@@ -2,6 +2,7 @@ import MathEconLibTest.AllPurchase.PricingAxioms
 import MathEconLibTest.AllPurchase.WelfareAxioms
 import MathEconLibTest.AssetMarket.Basic
 import MathEconLibTest.AssetMarket.DiscountFactor
+import MathEconLibTest.AssetMarket.DiscountFactorExamples
 import MathEconLibTest.AssetMarket.PortfolioChoice
 import MathEconLibTest.AssetMarket.PortfolioChoiceExamples
 import MathEconLibTest.AssetMarket.Pricing
