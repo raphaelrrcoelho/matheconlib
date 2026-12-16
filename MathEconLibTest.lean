@@ -3,6 +3,8 @@ import MathEconLibTest.AllPurchase.WelfareAxioms
 import MathEconLibTest.AssetMarket.Basic
 import MathEconLibTest.AssetMarket.DiscountFactor
 import MathEconLibTest.AssetMarket.DiscountFactorExamples
+import MathEconLibTest.AssetMarket.PortfolioChoice
+import MathEconLibTest.AssetMarket.PortfolioChoiceExamples
 import MathEconLibTest.AssetMarket.Pricing
 import MathEconLibTest.Auction.AllPurchaseAccounting
 import MathEconLibTest.Auction.AtomlessTypes
