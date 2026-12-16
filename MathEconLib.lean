@@ -90,6 +90,7 @@ public import MathEconLib.ForMathlib.MeasureTheory.PositiveSubspace
 public import MathEconLib.ForMathlib.MeasureTheory.StochasticDominance
 public import MathEconLib.ForMathlib.MeasureTheory.StoppingRightContinuous
 public import MathEconLib.ForMathlib.MeasureTheory.TradingSpan
+public import MathEconLib.ForMathlib.MeasureTheory.VanishingShortfall
 public import MathEconLib.ForMathlib.MeasureTheory.VonNeumannSelection
 public import MathEconLib.ForMathlib.MeasureTheory.WeakStarConvergence
 public import MathEconLib.ForMathlib.Order.FixedPointLattice
@@ -99,9 +100,12 @@ public import MathEconLib.ForMathlib.Order.Refinement
 public import MathEconLib.ForMathlib.Order.StrongSetOrder
 public import MathEconLib.ForMathlib.Order.ThinChains
 public import MathEconLib.ForMathlib.Probability.AdmissibleLimit
+public import MathEconLib.ForMathlib.Probability.BoundedReplication
 public import MathEconLib.ForMathlib.Probability.ContinuousMartingaleLaw
 public import MathEconLib.ForMathlib.Probability.ElementaryTransforms
 public import MathEconLib.ForMathlib.Probability.PathAtoms
+public import MathEconLib.ForMathlib.Probability.ReplicatingMartingale
+public import MathEconLib.ForMathlib.Probability.ReplicationPrice
 public import MathEconLib.ForMathlib.Probability.SimpleGains
 public import MathEconLib.ForMathlib.Probability.StableProcessSpace
 public import MathEconLib.ForMathlib.Probability.SwitchingConvergence
