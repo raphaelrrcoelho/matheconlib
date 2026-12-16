@@ -1,6 +1,8 @@
 import MathEconLibTest.AllPurchase.PricingAxioms
 import MathEconLibTest.AllPurchase.WelfareAxioms
 import MathEconLibTest.AssetMarket.Basic
+import MathEconLibTest.AssetMarket.DiscountFactor
+import MathEconLibTest.AssetMarket.DiscountFactorExamples
 import MathEconLibTest.AssetMarket.Pricing
 import MathEconLibTest.AssetMarket.PricingExamples
 import MathEconLibTest.Auction.AllPurchaseAccounting
