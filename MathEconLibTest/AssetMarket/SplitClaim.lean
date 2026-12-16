@@ -5,15 +5,12 @@ Authors: Raphael Coelho
 -/
 module
 
-import MathEconLib.AssetMarket.SplitClaim
-import MathEconLibExamples.AssetMarket.DebtEquity
-import Mathlib.Tactic.NormNum
+import MathEconLib
 
 /-!
-# Regression checks for security splits
+# Public API checks for security splits
 
-The subspace result is independent of prices and the number of states. In the
-three-state example, test both excluded endpoints and an interior quote.
+Check the marketed subspace and valuation results through the library umbrella.
 -/
 
 open MathEconLib.AssetMarket Set
@@ -43,20 +40,5 @@ example [Fintype Ω] (hna : M.NoArbitrage)
     N.marketed = M.marketed ↔ ∀ p q, (∀ ω, 0 < p ω) → M.IsStatePrice p →
       (∀ ω, 0 < q ω) → M.IsStatePrice q → p ⬝ᵥ d = q ⬝ᵥ d :=
   M.marketed_eq_iff_price_agreement_of_split N hna h g hs
-
-open MathEconLib.Examples.DebtEquity
-
-example (r : ℝ) : ¬bundled.IsComplete ∧ (separated r).IsComplete ∧
-    bundled.marketed < (separated r).marketed :=
-  ⟨incomplete, complete r, strict_span r⟩
-
-example (r : ℝ) :
-    (separated r).NoArbitrage ↔
-    ∃ q, (∀ ω, 0 < q ω) ∧ bundled.IsStatePrice q ∧ q ⬝ᵥ debt = r :=
-  (noArbitrage_iff r).trans (value_interval r).symm
-
-example : ¬(separated (1 / 2)).NoArbitrage ∧ (separated (3 / 4)).NoArbitrage ∧
-    ¬(separated 1).NoArbitrage := by
-  norm_num [noArbitrage_iff]
 
 end MathEconLibTest.AssetMarket.Split

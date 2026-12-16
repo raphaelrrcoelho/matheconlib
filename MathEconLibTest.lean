@@ -3,6 +3,7 @@ import MathEconLibTest.AllPurchase.WelfareAxioms
 import MathEconLibTest.AssetMarket.Basic
 import MathEconLibTest.AssetMarket.Pricing
 import MathEconLibTest.AssetMarket.SplitClaim
+import MathEconLibTest.AssetMarket.SplitClaimExamples
 import MathEconLibTest.Auction.AllPurchaseAccounting
 import MathEconLibTest.Auction.AtomlessTypes
 import MathEconLibTest.Auction.CorrelatedValues
